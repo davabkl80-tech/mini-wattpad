@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Wattpad – Sederhana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-wrap">
+      <a class="brand" href="#" onclick="UI.showHome()">
+        <div class="logo">W</div>
+        <h1>Mini Wattpad</h1>
+        <span id="appVersion" class="chip">v1.0</span>
+      </a>
+      <div class="nav-actions">
+        <div class="chip" id="helloUser">Tamu</div>
+        <button class="btn" onclick="UI.openSearch()">Cari</button>
+        <button class="btn" onclick="UI.openImport()">Impor</button>
+        <button class="btn" onclick="Data.exportJSON()">Ekspor</button>
+        <button class="btn brand" onclick="UI.openCreate()">Tulis Novel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="home"></main>
+
+  <!-- Modals -->
+  <dialog id="novelDlg">
+    <form method="dialog" class="modal">
+      <h3 id="novelFormTitle">Buat Novel</h3>
+      <div class="field"><label>Judul</label><input id="fTitle" required maxlength="120"></div>
+      <div class="field"><label>Deskripsi</label><textarea id="fDesc" maxlength="1000"></textarea></div>
+      <div class="field"><label>Cover (URL gambar)</label><input id="fCover" placeholder="https://..."></div>
+      <div class="field"><label>Tag (pisahkan dengan koma)</label><input id="fTags" placeholder="fantasi,romansa"></div>
+      <menu class="row" style="justify-content:end">
+        <button class="btn" value="cancel">Batal</button>
+        <button class="btn brand" id="saveNovelBtn" value="default">Simpan</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="chapterDlg">
+    <form method="dialog" class="modal">
+      <h3 id="chFormTitle">Tambah Bab</h3>
+      <div class="field"><label>Judul Bab</label><input id="cTitle" required maxlength="160"></div>
+      <div class="field"><label>Konten</label><textarea id="cBody"></textarea></div>
+      <menu class="row" style="justify-content:space-between">
+        <span class="muted" id="autoSaveMsg">—</span>
+        <span class="row">
+          <button class="btn" value="cancel">Batal</button>
+          <button class="btn brand" id="saveChapterBtn" value="default">Publikasikan</button>
+        </span>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="searchDlg">
+    <form method="dialog" class="modal">
+      <h3>Cari Novel</h3>
+      <div class="field"><input id="q" placeholder="judul, tag, penulis..."></div>
+      <div id="searchResults" class="grid"></div>
+      <menu class="row" style="justify-content:end">
+        <button class="btn" value="cancel">Tutup</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="importDlg">
+    <form method="dialog" class="modal">
+      <h3>Impor Data</h3>
+      <div class="field"><textarea id="importBox" placeholder='Tempel JSON hasil "Ekspor" di sini'></textarea></div>
+      <menu class="row" style="justify-content:end">
+        <button class="btn" value="cancel">Batal</button>
+        <button class="btn brand" id="doImportBtn" value="default">Impor</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
